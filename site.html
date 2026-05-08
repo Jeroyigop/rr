@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Animated Homepage</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial, Helvetica, sans-serif;
+    }
+
+    body{
+      min-height:100vh;
+      overflow:hidden;
+      background:linear-gradient(135deg,#0f172a,#1e293b);
+      color:white;
+      position:relative;
+    }
+
+    /* Animated Background */
+    .background span{
+      position:absolute;
+      width:20px;
+      height:20px;
+      background:rgba(255,255,255,0.15);
+      border-radius:50%;
+      animation:float 10s linear infinite;
+      bottom:-100px;
+    }
+
+    .background span:nth-child(1){
+      left:10%;
+      width:40px;
+      height:40px;
+      animation-duration:8s;
+    }
+
+    .background span:nth-child(2){
+      left:30%;
+      animation-duration:12s;
+    }
+
+    .background span:nth-child(3){
+      left:50%;
+      width:30px;
+      height:30px;
+      animation-duration:10s;
+    }
+
+    .background span:nth-child(4){
+      left:70%;
+      width:50px;
+      height:50px;
+      animation-duration:14s;
+    }
+
+    .background span:nth-child(5){
+      left:90%;
+      animation-duration:9s;
+    }
+
+    @keyframes float{
+      0%{
+        transform:translateY(0) rotate(0deg);
+        opacity:0;
+      }
+
+      20%{
+        opacity:1;
+      }
+
+      100%{
+        transform:translateY(-110vh) rotate(360deg);
+        opacity:0;
+      }
+    }
+
+    /* Header */
+    header{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:20px 8%;
+      position:relative;
+      z-index:10;
+    }
+
+    .logo{
+      font-size:28px;
+      font-weight:bold;
+      letter-spacing:2px;
+      color:#38bdf8;
+    }
+
+    nav a{
+      text-decoration:none;
+      color:white;
+      margin-left:25px;
+      transition:0.3s;
+    }
+
+    nav a:hover{
+      color:#38bdf8;
+    }
+
+    /* Hero Section */
+    .hero{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:60px 8%;
+      height:85vh;
+      position:relative;
+      z-index:10;
+    }
+
+    .hero-content{
+      width:50%;
+      animation:slideIn 1.5s ease;
+    }
+
+    .hero-content h1{
+      font-size:60px;
+      margin-bottom:20px;
+      line-height:1.1;
+    }
+
+    .hero-content p{
+      font-size:18px;
+      line-height:1.7;
+      margin-bottom:30px;
+      color:#cbd5e1;
+    }
+
+    .hero-content button{
+      padding:14px 30px;
+      border:none;
+      border-radius:30px;
+      background:#38bdf8;
+      color:white;
+      font-size:16px;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    .hero-content button:hover{
+      transform:scale(1.05);
+      background:#0ea5e9;
+    }
+
+    .hero-image{
+      width:45%;
+      animation:fadeIn 2s ease;
+    }
+
+    .hero-image img{
+      width:100%;
+      border-radius:20px;
+      box-shadow:0 10px 30px rgba(0,0,0,0.4);
+    }
+
+    /* Popup */
+    .popup{
+      position:fixed;
+      top:0;
+      left:0;
+      width:100%;
+      height:100%;
+      background:rgba(0,0,0,0.7);
+      display:none;
+      justify-content:center;
+      align-items:center;
+      z-index:100;
+    }
+
+    .popup-content{
+      background:rgb(187, 12, 12);
+      color:#111;
+      padding:40px;
+      border-radius:20px;
+      text-align:center;
+      width:320px;
+      animation:popupShow 0.5s ease;
+    }
+
+    .popup-content h2{
+      margin-bottom:15px;
+    }
+
+    .popup-content p{
+      margin-bottom:20px;
+    }
+
+    .popup-content button{
+      padding:10px 25px;
+      border:none;
+      background:#0ea5e9;
+      color:white;
+      border-radius:20px;
+      cursor:pointer;
+    }
+
+    @keyframes popupShow{
+      from{
+        transform:scale(0.5);
+        opacity:0;
+      }
+
+      to{
+        transform:scale(1);
+        opacity:1;
+      }
+    }
+
+    /* Animations */
+    @keyframes slideIn{
+      from{
+        transform:translateX(-100px);
+        opacity:0;
+      }
+
+      to{
+        transform:translateX(0);
+        opacity:1;
+      }
+    }
+
+    @keyframes fadeIn{
+      from{
+        opacity:0;
+      }
+
+      to{
+        opacity:1;
+      }
+    }
+
+    /* Responsive */
+    @media(max-width:900px){
+
+      .hero{
+        flex-direction:column;
+        text-align:center;
+        justify-content:center;
+      }
+
+      .hero-content{
+        width:100%;
+        margin-bottom:40px;
+      }
+
+      .hero-content h1{
+        font-size:42px;
+      }
+
+      .hero-image{
+        width:90%;
+      }
+
+      nav{
+        display:none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Background Animation -->
+  <div class="background">
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+
+  <!-- Header -->
+  <header>
+    <div class="logo">ANIMAX</div>
+
+    <nav>
+      <a href="#">Home</a>
+      <a href="#">About</a>
+      <a href="#">Services</a>
+      <a href="#">Contact</a>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Creative Animated Website</h1>
+
+      <p>
+        Build stunning interactive websites with modern animations,
+        smooth transitions, and responsive design.
+      </p>
+
+      <button id="exploreBtn">Explore More</button>
+    </div>
+
+    <div class="hero-image">
+      <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1200&auto=format&fit=crop" alt="Technology">
+    </div>
+  </section>
+
+  <!-- Popup -->
+  <div class="popup" id="popup">
+    <div class="popup-content">
+      <h2>Welcome!</h2>
+
+      <p>
+        Thanks for exploring this animated homepage.
+      </p>
+
+      <button id="closeBtn">Close</button>
+    </div>
+  </div>
+
+  <!-- JavaScript -->
+  <script>
+    const exploreBtn = document.getElementById("exploreBtn");
+    const popup = document.getElementById("popup");
+    const closeBtn = document.getElementById("closeBtn");
+
+    exploreBtn.addEventListener("click", () => {
+      popup.style.display = "flex";
+    });
+
+    closeBtn.addEventListener("click", () => {
+      popup.style.display = "none";
+    });
+
+    window.addEventListener("click", (e) => {
+      if (e.target === popup) {
+        popup.style.display = "none";
+      }
+    });
+  </script>
+
+</body>
+</html>
